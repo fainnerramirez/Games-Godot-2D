@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://763qm0odhmbg"]
+
+[ext_resource type="Script" uid="uid://d2rmcggt86uxk" path="res://bala.gd" id="1_jk513"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[node name="Bala" type="Area2D" unique_id=409595681]
+script = ExtResource("1_jk513")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=143488843]
+offset_left = 6.0
+offset_top = -6.0
+offset_right = 18.0
+offset_bottom = 6.0
+color = Color(1.595201, 1.6014289, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=341350953]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=945316234]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
